@@ -18,4 +18,7 @@ Se o arquivo `foto.jpg` estiver na raiz do repositório, a página mostra a foto
 
 ## Fontes
 
-Biografia de Filó Machado. Os dados de mapa são do Natural Earth (via world-atlas). A página usa d3 e topojson-client.
+- Biografia: [“Filó Machado” – Wikipédia, a enciclopédia livre](https://pt.wikipedia.org/wiki/Fil%C3%B3_Machado), texto sob licença [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR). Os textos da página são adaptados dessa biografia.
+- Prêmio PPM 2017 e número de CDs: [Outras Palavras](https://outraspalavras.net/outrosquinhentos/outros-quinhentos-recomenda-filo-machado-e-convidados-em-sp/) (2018).
+- Vídeos: canais originais no YouTube.
+- Mapa: [Natural Earth](https://www.naturalearthdata.com/) via world-atlas, desenhado com d3 e topojson-client.

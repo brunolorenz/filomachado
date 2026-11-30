@@ -165,6 +165,18 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 @media(max-width:900px){.intro .in{grid-template-columns:minmax(0,1fr)}.portrait{max-width:190px;order:-1}.portrait.has-foto{max-width:320px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.vid{transition:none}}
 .portrait.has-foto>svg{display:none}.credit{display:none;position:absolute;right:10px;bottom:10px;font-size:12px;background:rgba(0,0,0,.45);color:#fff;padding:3px 8px;border-radius:6px}.has-foto .credit{display:block}
+.open{min-height:100vh;min-height:100svh;background:#120e0c;color:#f3eee8;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;padding:clamp(28px,5vw,64px) max(4vw,14px);position:relative;z-index:3;text-align:center}
+.open .pre{font:italic 500 clamp(22px,3vw,34px)/1.2 Fraunces,Georgia,serif;margin:0;color:#ff7a62;text-wrap:balance}
+.vframe{width:min(100%,1080px,calc((100svh - 260px)*16/9));aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5);position:relative}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vframe .fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#f3eee8;font-size:15px}
+.vframe .fb a{color:#ff7a62}
+.open .cap{margin:0;font-size:15px;color:#b9aea4;max-width:60ch}
+.open .cap b{color:#f3eee8;font-weight:600}
+.down{display:inline-flex;align-items:center;gap:10px;font:500 16px "Instrument Sans",sans-serif;color:#f3eee8;background:transparent;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:0 20px;min-height:46px;cursor:pointer;text-decoration:none}
+.down:hover{border-color:#ff7a62;color:#ff7a62}
+.down svg{animation:bob 1.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.down svg{animation:none}}
 @media(max-width:900px){
  .wrap{display:flex;flex-direction:column}
  .map{order:-1}
@@ -183,7 +195,13 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 </style>
 </head>
 <body>
-<header class="intro"><div class="in">
+<section class="open" aria-label="Abertura">
+ <p class="pre">Antes de qualquer apresentação, escute.</p>
+ <div class="vframe"><div class="fb"><a href="https://www.youtube.com/watch?v=l470P-l5glA" target="_blank" rel="noopener">Assistir no YouTube ↗</a></div><iframe src="https://www.youtube-nocookie.com/embed/l470P-l5glA?rel=0" title="Filó Machado — Fé Cega, Faca Amolada" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+ <p class="cap"><b>Fé Cega, Faca Amolada</b> (Milton Nascimento e Ronaldo Bastos), por Filó Machado</p>
+ <a class="down" href="#quem">Quem é ele? <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</section>
+<header class="intro" id="quem"><div class="in">
  <div>
   <p class="kick">Cantor, compositor, violonista e arranjador</p>
   <h1>Quem é Filó Machado</h1>

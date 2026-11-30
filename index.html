@@ -162,9 +162,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .vt{font:700 19px/1.2 Fraunces,Georgia,serif}
 .vd{font-size:14px;color:var(--mut);flex:1}
 .vk{font-size:12.5px;color:var(--acc);font-weight:600}
-@media(max-width:900px){.intro .in{grid-template-columns:minmax(0,1fr)}.portrait{max-width:190px;order:-1}.portrait.has-foto{max-width:320px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.intro .in{grid-template-columns:minmax(0,1fr)}.portrait{max-width:190px;order:-1}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.vid{transition:none}}
-.portrait.has-foto>svg{display:none}.credit{display:none;position:absolute;right:10px;bottom:10px;font-size:12px;background:rgba(0,0,0,.45);color:#fff;padding:3px 8px;border-radius:6px}.has-foto .credit{display:block}
 .open{min-height:100vh;min-height:100svh;background:#120e0c;color:#f3eee8;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;padding:clamp(28px,5vw,64px) max(4vw,14px);position:relative;z-index:3;text-align:center}
 .open .pre{font:italic 500 clamp(22px,3vw,34px)/1.2 Fraunces,Georgia,serif;margin:0;color:#ff7a62;text-wrap:balance}
 .vframe{width:min(100%,1080px,calc((100svh - 260px)*16/9));aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5);position:relative}
@@ -182,6 +181,27 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .credits ul{margin:0;padding-left:18px;display:grid;gap:8px;max-width:80ch}
 .credits a{color:var(--acc)}
 .credits .wp{font-size:16px;color:var(--ink);margin:0 0 16px;max-width:70ch}
+.heroimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:22% 45%;z-index:0}
+.hcredit{display:none;position:absolute;right:max(5vw,16px);bottom:18px;z-index:2;font-size:12px;color:rgba(255,255,255,.75)}
+.intro.has-foto{background:#120e0c;min-height:100vh;min-height:100svh;display:flex;align-items:center}
+.intro.has-foto::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(18,14,12,0) 18%,rgba(18,14,12,.5) 42%,rgba(18,14,12,.86) 62%,rgba(18,14,12,.92))}
+.intro.has-foto .hcredit{display:block}
+.intro.has-foto .portrait{display:none}
+.intro.has-foto .in{position:relative;z-index:2;width:100%;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.intro.has-foto .in>div:first-child{grid-column:2}
+.intro.has-foto h1{font-size:clamp(48px,6.2vw,96px)}
+.intro.has-foto .kick{color:#ff8a74;opacity:1}
+.intro.has-foto .bio{font-size:17px}
+.intro.has-foto .facts{border-top-color:rgba(255,255,255,.25)}
+.intro.has-foto .facts b{color:#ff8a74}
+@media(max-width:900px){
+ .intro.has-foto{display:block;padding-top:calc(62svh - 30px)}
+ .heroimg{height:62vh;height:62svh;object-position:18% 40%}
+ .intro.has-foto::before{background:linear-gradient(180deg,rgba(18,14,12,0) 0,rgba(18,14,12,0) calc(62svh - 200px),#120e0c calc(62svh - 10px))}
+ .intro.has-foto .in{grid-template-columns:minmax(0,1fr)}
+ .intro.has-foto .in>div:first-child{grid-column:1}
+ .hcredit{bottom:auto;top:12px;right:14px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+}
 @media(max-width:900px){
  .wrap{display:flex;flex-direction:column}
  .map{order:-1}
@@ -206,7 +226,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
  <p class="cap"><b>Fé Cega, Faca Amolada</b> (Milton Nascimento e Ronaldo Bastos), por Filó Machado</p>
  <a class="down" href="#quem">Quem é ele? <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
 </section>
-<header class="intro" id="quem"><div class="in">
+<header class="intro" id="quem"><img class="heroimg" src="foto.jpg" alt="Filó Machado abraçado ao violão" hidden onload="this.hidden=false;this.closest('.intro').classList.add('has-foto')"><span class="hcredit">Foto: Marco Aurélio Olímpio</span><div class="in">
  <div>
   <p class="kick">Cantor, compositor, violonista e arranjador</p>
   <h1>Quem é Filó Machado</h1>
@@ -220,7 +240,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
    <div><b>2017</b><span>prêmio de melhor autor/compositor no PPM</span></div>
   </div>
  </div>
- <div class="portrait" id="portrait"><img src="foto.jpg" alt="Retrato de Filó Machado" hidden onload="this.hidden=false;this.parentNode.classList.add('has-foto')"><span class="credit" id="credit">Foto: Marco Aurélio Olímpio</span><svg viewBox="0 0 300 400" aria-hidden="true">
+ <div class="portrait" id="portrait"><svg viewBox="0 0 300 400" aria-hidden="true">
  <g transform="rotate(-20 150 210)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
   <path d="M150 168c-34 0-58 20-58 50 0 16 8 26 8 36s-22 22-22 54c0 40 32 66 72 66s72-26 72-66c0-32-22-44-22-54s8-20 8-36c0-30-24-50-58-50z" fill="rgba(255,255,255,.14)"/>
   <circle cx="150" cy="262" r="22" fill="rgba(0,0,0,.18)"/>
